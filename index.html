@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>AI Vision — шахматный помощник</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<div class="top"><span class="dot"></span><span>AI VISION</span><span class="sp"></span><span class="eng" id="eng">ЗАГРУЗКА ДВИЖКА…</span></div>
+
+<div id="setup" class="setup">
+<h2>Кто ходит первым?</h2>
+<p>Первый ходит белыми. Ходы противника вы повторяете на доске сами, а помощник показывает лучший ответ и шанс на победу.</p>
+<button class="btn main" id="meFirst">Я хожу первым</button>
+<button class="btn" id="opFirst">Первым ходит противник</button>
+</div>
+
+<div id="play" class="hidden">
+<div class="stage">
+<div class="ev"><div class="fill" id="evFill"></div><div class="num" id="evNum">0.0</div></div>
+<div class="frame">
+<div class="board" id="board"></div>
+<svg id="arrow" viewBox="0 0 8 8"><defs><marker id="ah" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0,0L4,2L0,4z" fill="#2cf27a"/></marker></defs><line id="ln" x1="0" y1="0" x2="0" y2="0" stroke="#2cf27a" stroke-width=".2" stroke-linecap="round" marker-end="url(#ah)" opacity="0"/></svg>
+</div>
+</div>
+
+<div class="hud">
+<div class="hr"><span class="lab">ПРОТИВНИК</span><span class="val" id="opMove">—</span></div>
+<div class="hr"><span class="lab">СЛЕД. ХОД</span><span class="val big" id="next">—</span><span class="pc" id="nextPct"></span></div>
+<div class="sugs" id="sugs"></div>
+</div>
+
+<div class="row">
+<button class="btn" id="undo">Отменить ход</button>
+<button class="btn" id="restart">Заново</button>
+</div>
+<div class="hist" id="hist"></div>
+</div>
+</div>
+<script src="lib/chess.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
